@@ -2,7 +2,8 @@
 import re
 
 from ..data import STATES_AND_TERRITORIES
-from ..data.states import NC, VT
+from ..data.states import ME, NC, VT
+from ..data.us import US
 
 
 def test_basics() -> None:
@@ -38,6 +39,19 @@ def test_district_numbers() -> None:
                 d.num_seats for d in state.lower.districts
             )
             assert state.lower.num_seats > state.upper.num_seats > 8
+
+
+def test_voting_seats() -> None:
+    assert US.lower.num_seats == 441
+    assert US.lower.num_voting_seats == 435
+    assert US.upper.num_voting_seats == 100
+    assert ME.lower.num_seats == 153
+    assert ME.lower.num_voting_seats == 151
+    for state in STATES_AND_TERRITORIES:
+        if state.abbr in ("US", "ME"):
+            continue
+        for chamber in state.chambers:
+            assert chamber.num_voting_seats == chamber.num_seats
 
 
 def test_simple_numbered_districts() -> None:
