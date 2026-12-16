@@ -58,7 +58,7 @@ CONVERSION_FUNCTIONS = {
         ),
         "application/pdf": DoNotDownload,
     },
-    "ia": {"application/pdf": extract_line_numbered_pdf, "text/html": DoNotDownload},
+    "ia": {"application/pdf": extract_sometimes_numbered_pdf, "text/html": DoNotDownload},
     "id": {"application/pdf": extract_line_numbered_pdf},
     "il": {"text/html": extract_from_code_tags_html},
     "in": {"application/pdf": extract_sometimes_numbered_pdf},
