@@ -9,6 +9,9 @@ class District:
     division_id: typing.Optional[str] = attr.ib()
     num_seats: int = attr.ib(default=1)
     title_override: typing.Optional[str] = attr.ib(default=None)
+    # False for seats that sit in the chamber but cannot vote on the floor,
+    # e.g. U.S. House delegates and Maine's tribal representatives.
+    voting: bool = attr.ib(default=True)
 
 
 @attr.s(auto_attribs=True)
@@ -19,6 +22,10 @@ class Chamber:
     num_seats: int
     organization_id: str
     districts: typing.List[District]
+
+    @property
+    def num_voting_seats(self) -> int:
+        return sum(d.num_seats for d in self.districts if d.voting)
 
     def lookup_district(
         self,

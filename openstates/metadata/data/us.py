@@ -66,36 +66,42 @@ def us_house_districts() -> typing.List[District]:
             "lower",
             "ocd-division/country:us/district:dc",
             title_override="Delegate",
+            voting=False,
         ),
         District(
             "PR-AL",
             "lower",
             "ocd-division/country:us/territory:pr",
             title_override="Resident Commissioner",
+            voting=False,
         ),
         District(
             "AS-AL",
             "lower",
             "ocd-division/country:us/territory:as",
             title_override="Delegate",
+            voting=False,
         ),
         District(
             "GU-AL",
             "lower",
             "ocd-division/country:us/territory:gu",
             title_override="Delegate",
+            voting=False,
         ),
         District(
             "MP-AL",
             "lower",
             "ocd-division/country:us/territory:mp",
             title_override="Delegate",
+            voting=False,
         ),
         District(
             "VI-AL",
             "lower",
             "ocd-division/country:us/territory:vi",
             title_override="Delegate",
+            voting=False,
         ),
     ]
     districts += territories
