@@ -29,9 +29,11 @@ ME = State(
                       "ocd-division/country:us/state:me/sldl:houlton-band",
                       voting=False),
              District("Penobscot Nation", "lower",
-                      "ocd-division/country:us/state:me/sldl:penobscot-nation"),
+                      "ocd-division/country:us/state:me/sldl:penobscot-nation",
+                      voting=False),
              District("Mi'kmaq Nation", "lower",
-                      "ocd-division/country:us/state:me/sldl:mikmaq-nation")],
+                      "ocd-division/country:us/state:me/sldl:mikmaq-nation",
+                      voting=False)],
     ),
     upper=Chamber(
         chamber_type="upper",
