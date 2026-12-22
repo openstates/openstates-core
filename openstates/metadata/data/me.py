@@ -18,7 +18,7 @@ ME = State(
         chamber_type="lower",
         name="House",
         organization_id="ocd-organization/a26314f0-dc6f-4cfc-99ca-dee4bafc9d4c",
-        num_seats=153,
+        num_seats=155,
         title="Representative",
         districts=simple_numbered_districts(
             "ocd-division/country:us/state:me", "lower", 151
@@ -27,7 +27,11 @@ ME = State(
                       voting=False),
              District("Houlton Band of Maliseet Indians", "lower",
                       "ocd-division/country:us/state:me/sldl:houlton-band",
-                      voting=False)],
+                      voting=False),
+             District("Penobscot Nation", "lower",
+                      "ocd-division/country:us/state:me/sldl:penobscot-nation"),
+             District("Mi'kmaq Nation", "lower",
+                      "ocd-division/country:us/state:me/sldl:mikmaq-nation")],
     ),
     upper=Chamber(
         chamber_type="upper",

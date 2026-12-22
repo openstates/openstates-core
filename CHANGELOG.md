@@ -1,5 +1,8 @@
 # Changelog
 
+## 7.0.2 - Dec 22, 2026
+- Metadata Change ME: add Penobscot Nation and Mi'kmaq Nation non-voting House seats
+
 ## 7.0.1 - Nov 25, 2026
 - Fix import failure bug when add_related_entity() creates a null person_id
 
