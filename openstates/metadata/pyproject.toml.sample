@@ -1,6 +1,6 @@
 [project]
 name = "openstates_metadata"
-version = "2026.9.1"
+version = "2026.12.22"
 description = "Openstates metadata"
 authors = [{ name = "Alex Obaseki", email = "alex@pluralpolicy.com" }]
 license = "MIT"

@@ -45,7 +45,7 @@ def test_voting_seats() -> None:
     assert US.lower.num_seats == 441
     assert US.lower.num_voting_seats == 435
     assert US.upper.num_voting_seats == 100
-    assert ME.lower.num_seats == 153
+    assert ME.lower.num_seats == 155
     assert ME.lower.num_voting_seats == 151
     for state in STATES_AND_TERRITORIES:
         if state.abbr in ("US", "ME"):
