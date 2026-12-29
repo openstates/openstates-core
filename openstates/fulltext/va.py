@@ -1,4 +1,4 @@
-from lxml import html  # type: ignore
+from lxml import html
 
 from .common import (
     extract_from_p_tags_html,

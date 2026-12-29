@@ -1,8 +1,9 @@
 from openstates.fulltext import get_extract_func
+from openstates.fulltext.common import Metadata
 from openstates.fulltext.va import handle_virginia_html
 
 VA = "ocd-jurisdiction/country:us/state:va/government"
-METADATA = {
+METADATA: Metadata = {
     "url": "https://lis.blob.core.windows.net/files/1089984.HTML",
     "media_type": "text/html",
     "title": "A BILL to amend and reenact",
