@@ -314,8 +314,8 @@ def test_vote_event_bill_clearing():
 
 @pytest.mark.django_db
 def test_vote_event_clearing_bills_without_votes(caplog):
-    # a bill imported with no vote events would lose the ones from earlier imports,
-    # as long as the run imported vote events at all (dry run for now: only logged)
+    # a bill imported with no vote events keeps the ones from earlier imports,
+    # but they're reported as no longer scraped, as long as the run imported vote events at all
     create_jurisdiction()
     hb1 = ScrapeBill("HB 1", "1900", "first bill", chamber="lower")
     hb2 = ScrapeBill("HB 2", "1900", "second bill", chamber="lower")
@@ -340,22 +340,21 @@ def test_vote_event_clearing_bills_without_votes(caplog):
     )
     assert VoteEvent.objects.count() == 3
 
-    # bills-only run: no vote events imported, so nothing is deleted
+    # bills-only run: no vote events imported, so nothing is reported
     bi = BillImporter("jid")
     bi.import_data([hb1.as_dict(), hb2.as_dict(), hb3.as_dict()])
     VoteEventImporter("jid", bi).import_data([])
     assert VoteEvent.objects.count() == 3
 
-    # HB 2 is imported without votes, so its old one would be deleted (logged only);
+    # HB 2 is imported without votes, so its old one is reported (not deleted);
     # HB 3 isn't imported, so it isn't touched
     bi = BillImporter("jid")
     bi.import_data([hb1.as_dict(), hb2.as_dict()])
     caplog.clear()
-    with caplog.at_level("INFO", logger="openstates"):
+    with caplog.at_level("WARNING", logger="openstates"):
         VoteEventImporter("jid", bi).import_data([vote_on("HB 1")])
-    dry_run = [r.getMessage() for r in caplog.records if "dry run" in r.getMessage()]
-    assert len(dry_run) == 1 and " on HB 2 " in dry_run[0]
-    # TODO: when deletion is re-enabled, assert only HB 1 and HB 3 keep their votes
+    stale = [r.getMessage() for r in caplog.records if "no longer scraped" in r.getMessage()]
+    assert len(stale) == 1 and " on HB 2 " in stale[0]
     assert VoteEvent.objects.count() == 3
 
 
